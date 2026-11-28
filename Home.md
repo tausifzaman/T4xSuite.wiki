@@ -23,7 +23,7 @@ This wiki tracks the current implementation status, system architecture, securit
 
 ---
 
-## Current Project Status (v0.5.0)
+## Current Project Status (v0.7.0)
 
 | Component | Status | Implementation Details |
 | :--- | :--- | :--- |
