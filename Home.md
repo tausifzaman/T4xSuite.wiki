@@ -6,7 +6,7 @@
 
 **Official Knowledge Base, Architecture Guide, and Development Roadmap for T4xSuite**
 
-[![Latest Release](https://img.shields.io/badge/Release-v0.5.0-080A0E?style=flat-square&logo=github&logoColor=D6B56D&color=D6B56D&labelColor=080A0E)](https://github.com/tausifzaman/T4xSuite/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Release-v0.7.0-080A0E?style=flat-square&logo=github&logoColor=D6B56D&color=D6B56D&labelColor=080A0E)](https://github.com/tausifzaman/T4xSuite/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%2010--15%20(API%2029--35)-080A0E?style=flat-square&logo=android&logoColor=D6B56D)](https://github.com/tausifzaman/T4xSuite)
 [![Root](https://img.shields.io/badge/Root-Non--Root-080A0E?style=flat-square&color=55C99A)](https://github.com/tausifzaman/T4xSuite)
 [![Trackers](https://img.shields.io/badge/Privacy-0%20Trackers-080A0E?style=flat-square&color=78B9E8)](https://github.com/tausifzaman/T4xSuite)
