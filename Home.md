@@ -6,7 +6,7 @@
 
 **Official Knowledge Base, Architecture Guide, and Feature Reference for T4xSuite**
 
-[![Latest Release](https://img.shields.io/badge/Release-v1.0.0-080A0E?style=flat-square&logo=github&logoColor=D6B56D&color=D6B56D&labelColor=080A0E)](https://github.com/tausifzaman/T4xSuite/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Release-v1.1.0-080A0E?style=flat-square&logo=github&logoColor=D6B56D&color=D6B56D&labelColor=080A0E)](https://github.com/tausifzaman/T4xSuite/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android%2010--15%20(API%2029--35)-080A0E?style=flat-square&logo=android&logoColor=D6B56D)](https://github.com/tausifzaman/T4xSuite)
 [![Root](https://img.shields.io/badge/Root-Non--Root-080A0E?style=flat-square&color=55C99A)](https://github.com/tausifzaman/T4xSuite)
 [![Trackers](https://img.shields.io/badge/Privacy-0%20Trackers-080A0E?style=flat-square&color=78B9E8)](https://github.com/tausifzaman/T4xSuite)
@@ -17,24 +17,25 @@
 
 ## Welcome to the T4xSuite Wiki
 
-Welcome to the official documentation hub for **T4xSuite** (`dev.t4xsuite`), an open-source, non-root native Android HTTP/HTTPS intercepting proxy, per-app local VPN traffic capture engine, multi-tab HTTP/1.1 Repeater, and **Native AI Security Assistant** engineered for bug bounty hunters, penetration testers, security researchers, and mobile developers.
+Welcome to the official documentation hub for **T4xSuite** (`dev.t4xsuite`), an open-source, non-root native Android HTTP/HTTPS intercepting proxy, per-app local VPN traffic capture engine, multi-tab HTTP/1.1 Repeater, modular **`.t4x` Hub Workbench**, and **Native AI Security Assistant** engineered for bug bounty hunters, penetration testers, security researchers, and mobile developers.
 
-This wiki provides a complete reference covering every feature, workflow, system architecture layer, security boundary, technical limit, and roadmap milestone as of **v1.0.0 (`versionCode 10`)**.
+This wiki provides a complete reference covering every feature, workflow, system architecture layer, security boundary, technical limit, and roadmap milestone as of **v1.1.0 (`versionCode 11`)**.
 
 ---
 
 ## Table of Contents
 
-1. [Current Release Overview (`v1.0.0`)](#1-current-release-overview-v100)
+1. [Current Release Overview (`v1.1.0`)](#1-current-release-overview-v110)
 2. [Complete Feature Catalog](#2-complete-feature-catalog)
    - [2.1 Native AI Security Assistant](#21-native-ai-security-assistant)
    - [2.2 Dual-Mode HTTP/HTTPS Proxy (No-VPN & Per-App Local VPN)](#22-dual-mode-httphttps-proxy-no-vpn--per-app-local-vpn)
-   - [2.3 Opt-In HTTPS Inspection & Inline Interception](#23-opt-in-https-inspection--inline-interception)
+   - [2.3 Opt-In HTTPS Inspection, Match & Replace & Inline Interception](#23-opt-in-https-inspection-match--replace--inline-interception)
    - [2.4 Multi-Tab HTTP/1.1 Repeater, Rotate Split & Floating HTTP Keypad](#24-multi-tab-http11-repeater-rotate-split--floating-http-keypad)
    - [2.5 Offline Security Testing Toolkit (Decoder, Comparer, Intruder & Exports)](#25-offline-security-testing-toolkit-decoder-comparer-intruder--exports)
    - [2.6 Disk-Spooled Traffic History, Split Include/Exclude Filters & SAF Sessions](#26-disk-spooled-traffic-history-split-includeexclude-filters--saf-sessions)
-   - [2.7 Isolated Testing Browser](#27-isolated-testing-browser)
-   - [2.8 Isolated About & In-App OBSIDIAN Release Updater](#28-isolated-about--in-app-obsidian-release-updater)
+   - [2.7 Modular HUB Workbench & GitHub `.t4x` Store](#27-modular-hub-workbench--github-t4x-store)
+   - [2.8 Isolated Testing Browser](#28-isolated-testing-browser)
+   - [2.9 Isolated About & In-App OBSIDIAN Release Updater](#29-isolated-about--in-app-obsidian-release-updater)
 3. [Step-by-Step User Guides](#3-step-by-step-user-guides)
 4. [System Architecture & Data Flow](#4-system-architecture--data-flow)
 5. [Security Boundaries, Privacy & Technical Limits](#5-security-boundaries-privacy--technical-limits)
@@ -43,18 +44,19 @@ This wiki provides a complete reference covering every feature, workflow, system
 
 ---
 
-## 1. Current Release Overview (`v1.0.0`)
+## 1. Current Release Overview (`v1.1.0`)
 
 | Subsystem | Status | Architecture & Capabilities |
 | :--- | :--- | :--- |
-| **Native AI Security Assistant** | Stable (`v1.0.0`) | Floating 85% OBSIDIAN modal with `@history`, `@repeater`, and `@proxy` context mentions; BYOK multi-provider profiles (**OpenAI** Responses/Chat, **OpenAI-Compatible**, **Anthropic** Messages); `/models` discovery; Android Keystore `AES-GCM` key storage; `Mask Auth`; native Markdown & scrollable table rendering; non-sending Repeater drafting. |
-| **Dual-Mode Traffic Capture** | Stable (`v1.0.0`) | **In-App Browser Mode** (`127.0.0.1` loopback proxy, zero VPN) and **External Apps Mode** (consented per-app IPv4 `VpnService`, single-thread NIO `Selector` bridge, in-process Fake-IP DNS, and automatic QUIC-to-TCP fallback for Brave, Chrome, Firefox, and custom APKs). |
-| **HTTPS MITM & Inline Editor** | Stable (`v1.0.0`) | Opt-in host-scoped leaf certificate generation signed by a local RSA-2048 CA encrypted in Android Keystore `AES-GCM`; live Android `UserCA` detection; inline raw request/response pausing & editing with automatic `Content-Length` repair. |
-| **8-Tab Repeater & Floating KB** | Stable (`v1.0.0`) | Up to 8 independent tabs with safe close buttons; auto `cURL`-to-HTTP conversion; instant `Pretty \| Raw \| Hex \| Render` response viewer; full-screen 50/50 Landscape split (`Rotate`); draggable/resizable **Floating HTTP Keypad**; physical OTG keyboard shortcuts (`Ctrl+Enter`, `F5`, `Ctrl+Tab`). |
-| **Offline Workbench Tools** | Stable (`v1.0.0`) | **Decoder & JWT Inspector/Tamperer**, line-by-line/side-by-side **Comparer**, sequential **Intruder Lite** (`§marker§` Number Range & Wordlist fuzzer up to 500 requests), and 1-tap **Copy as cURL / Python requests**. |
-| **Disk-Spooled History & Split Filter** | Stable (`v1.0.0`) | App-private `cacheDir` body spooling (`10,000` exchanges / `48 MiB` metadata ring); async `30`-card paging; split `Request \| Response` detail inspector; **Include / Exclude** split filter modal with live auto-apply chips, 38-domain tracker exclusion, GraphQL/MIME/status filters, and SAF `.json` Save/Load. |
-| **Isolated Testing Browser** | Stable (`v1.0.0`) | Obsidian dark-glass welcome home with `42×42` gold globe emblem, smart URL/Google Search capsule, `Mobile / Desktop` (`Linux x86_64`) viewport toggle, `LOAD_NO_CACHE` policy, and confirmed **Clear Data** wipe. |
-| **About & OBSIDIAN Updater** | Stable (`v1.0.0`) | Sandboxed local `about.html` (`blockNetworkLoads = true`) with native external link routing and a scrollable OBSIDIAN GitHub release dialog featuring Markdown changelog rendering and direct `T4xSuite.apk` download. |
+| **Native AI Security Assistant** | Stable (`v1.1.0`) | Floating 85% OBSIDIAN modal with `@history`, `@repeater`, and `@proxy` context mentions; BYOK multi-provider profiles (**OpenAI** Responses/Chat, **OpenAI-Compatible**, **Anthropic** Messages); `/models` discovery; Android Keystore `AES-GCM` key storage; `Mask Auth`; native Markdown & scrollable table rendering; non-sending Repeater drafting. |
+| **Dual-Mode Traffic Capture** | Stable (`v1.1.0`) | **In-App Browser Mode** (`127.0.0.1` loopback proxy, zero VPN) and **External Apps Mode** (consented per-app IPv4 `VpnService`, single-thread NIO `Selector` bridge, in-process Fake-IP DNS, and automatic QUIC-to-TCP fallback for Brave, Chrome, Firefox, and custom APKs, with Chrome CA guidance). |
+| **HTTPS MITM, Match & Replace & Inline Editor** | Stable (`v1.1.0`) | Opt-in host-scoped leaf certificate generation signed by a local RSA-2048 CA encrypted in Android Keystore `AES-GCM`; live Android `UserCA` detection; Burp-style **7-type Match & Replace rules**; inline raw request/response pausing & editing with automatic `Content-Length` repair. |
+| **8-Tab Repeater & Floating KB** | Stable (`v1.1.0`) | Up to 8 independent tabs with safe close buttons; auto `cURL`-to-HTTP conversion; instant `Pretty \| Raw \| Hex \| Render` response viewer; full-screen 50/50 Landscape split (`Rotate`); draggable/resizable **Floating HTTP Keypad**; physical OTG keyboard shortcuts (`Ctrl+Enter`, `F5`, `Ctrl+Tab`). |
+| **Offline Workbench Tools** | Stable (`v1.1.0`) | **Decoder & JWT Inspector/Tamperer**, line-by-line/side-by-side **Comparer**, sequential **Intruder Lite** (`§marker§` Number Range & Wordlist fuzzer up to 500 requests), and 1-tap **Copy as cURL / Python requests**. |
+| **Disk-Spooled History & Split Filter** | Stable (`v1.1.0`) | App-private `cacheDir` body spooling (`10,000` exchanges / `48 MiB` metadata ring); async `30`-card paging; split `Request \| Response` detail inspector; **Include / Exclude** split filter modal with CA-aware `CONNECT` tunnel defaults & Reset, 38-domain tracker exclusion, GraphQL/MIME/status filters, and SAF `.json` Save/Load. |
+| **Modular HUB & GitHub `.t4x` Store** | New (`v1.1.0`) | Sixth swipeable dock tab featuring native **Tools** (`http_probe`, 3-source `regex_extract`, and sandboxed `html_app` mini-apps with `window.T4x` bridge), **Payloads** (Repeater & Intruder handoffs), **Wiki** (native Markdown reader with code copy), SAF `.t4x` import, and ETag-cached GitHub Store updates. |
+| **Isolated Testing Browser** | Stable (`v1.1.0`) | Obsidian dark-glass welcome home with `42×42` gold globe emblem, smart URL/Google Search capsule, live left-aligned `Proxy active / Proxy stopped` status, `Mobile view / Desktop view` (`Linux x86_64`) toggle, `LOAD_NO_CACHE` policy, and confirmed **Clear Data** wipe. |
+| **About & OBSIDIAN Updater** | Stable (`v1.1.0`) | Sandboxed local `about.html` (`blockNetworkLoads = true`) with native external link routing and a scrollable OBSIDIAN GitHub release dialog featuring Markdown changelog rendering and direct `T4xSuite.apk` download. |
 
 ---
 
@@ -86,7 +88,7 @@ This wiki provides a complete reference covering every feature, workflow, system
   - Binds strictly to `127.0.0.1` on an ephemeral port (handling up to `64` concurrent clients and `32` I/O workers with explicit `http/1.1` ALPN negotiation) and routes only T4xSuite's internal WebView via AndroidX `ProxyController`—requiring zero VPN profile or root access.
 - **Mode 2 — External Apps (Non-Root Per-App Local VPN):**
   - Captures, decrypts, inspects, and modifies HTTP/HTTPS traffic from external browsers (**Brave**, **Chrome**, **Firefox**, **Kiwi**, **Opera**, **Edge**) and user-selected third-party APKs without root.
-  - **Target App Picker:** Discovers launchable user apps via `<queries>` (`MAIN/LAUNCHER`, avoiding `QUERY_ALL_PACKAGES`), pins browsers at the top, provides live name/package search, a `Show system apps` toggle, and a rotating gold Font Awesome spinner during background discovery.
+  - **Target App Picker & Chrome CA Warning:** Discovers launchable user apps via `<queries>` (`MAIN/LAUNCHER`, avoiding `QUERY_ALL_PACKAGES`), pins browsers at the top, provides live name/package search, a `Show system apps` toggle, and a rotating gold Font Awesome spinner during background discovery. Selecting Google Chrome (`com.android.chrome` / beta / dev / canary) displays an inline warning noting that Android 7+ Chrome does not trust user-installed CA certificates and recommends **Brave Browser** for HTTPS inspection.
   - **IPv4-Only Local `VpnService` (`10.215.173.1/30`, MTU `1500`):** Routes only the user-selected app allowlist (`addAllowedApplication`) and omits IPv6 routes so browsers do not leak over uncaptured IPv6 paths.
   - **In-Process Fake-IP DNS & QUIC Auto-Downgrade:** Synthesizes deterministic `198.18.0.10`–`198.19.255.254` IPv4 mappings with EDNS0 `OPT` tolerance, answers `use-application-dns.net` with `NXDOMAIN` (signaling browsers to disable DoH), resets TCP/853 `SYN` packets with `RST+ACK` (falling back Android Private DNS to UDP/53), and replies to IPv4 UDP/443 with RFC 792 **ICMP Port Unreachable (`Type 3, Code 3`)** so Chromium/Brave seamlessly fall back from QUIC/HTTP3 to TCP HTTPS.
   - **Single-Thread Non-Blocking NIO Engine (`t4xsuite-vpn-nio`):** Multiplexes up to `256` TCP and `256` UDP flows on one daemon `Selector` (`select(1000L)` for minimal idle CPU/battery usage) with RFC 7323 Window Scaling, out-of-order segment reassembly, Fast Retransmit, Zero-Window Probes, clean post-EOF `FIN+ACK` handling, and `bind()`-before-`protect()` unbound socket protection.
@@ -95,10 +97,15 @@ This wiki provides a complete reference covering every feature, workflow, system
 
 ---
 
-### 2.3 Opt-In HTTPS Inspection & Inline Interception
+### 2.3 Opt-In HTTPS Inspection, Match & Replace & Inline Interception
 - **Local Keystore-Backed CA:**
   - Generates an RSA-2048 Certificate Authority (`SHA256withRSA`, 10-year validity) encrypted at rest in `t4xsuite-ca.enc` via Android Keystore `AES-GCM` (`t4xsuite.ca.storage.v1`), and exports the public `.crt` certificate (`T4X-SUITE-CA.crt`) to `Download/T4X-SUITE` via MediaStore without storage permissions.
   - Automatically inspects `AndroidCAStore` (`user:` aliases) to display live trust status (**CA stored & installed in Android**) and auto-enables HTTPS inspection on proxy start when installed.
+- **Burp-Style Match & Replace Rules:**
+  - Located directly below the Gold-Smoke Proxy control card in the **Proxy** tab, supporting up to `64` persistent rules (`t4x_match_replace` SharedPreferences) with one-tap `On/Off` toggles, inline editing, and deletion confirmation.
+  - Supports all **7 Burp rule types**: `Request header`, `Request body`, `Response header`, `Response body`, `Request param name`, `Request param value`, and `Request first line`.
+  - Supports literal text or pre-validated Regex matching (`4M` char-access / `100ms` cooperative budget), blank-match header appending (e.g., `X-Forwarded-For: 127.0.0.1`), CR/LF header-injection protection, safe UTF-8 query/form parameter re-encoding, and automatic `Content-Length` recalculation.
+  - Ships with 3 disabled-by-default starter examples (`X-Forwarded-For: 127.0.0.1`, iPhone `User-Agent`, and `Strict-Transport-Security` header stripping).
 - **Inline Request & Response Interception:**
   - Toggle **HTTPS inspection**, **Request interception**, and **Response interception** independently in the **Proxy** tab.
   - Paused messages appear as inline rectangular cards showing method, truncated target URL, `Edit`, and `Forward`.
@@ -144,26 +151,45 @@ This wiki provides a complete reference covering every feature, workflow, system
 ### 2.6 Disk-Spooled Traffic History, Split Include/Exclude Filters & SAF Sessions
 - **Zero-ANR Disk-Spooled Ring Buffer:**
   - Offloads heavy request/response bodies to `cacheDir/t4x_history_spool/bodies.bin` on a background writer while keeping up to `10,000` newest-first metadata snapshots in a `48 MiB` memory ring.
-  - Renders `30` cards initially (`+100` on **Load older**), masks sensitive headers (`Set-Cookie`, `WWW-Authenticate`) in summaries, and opens a split **`Request | Response`** lazy inspector on **Details +**.
+  - Renders `30` cards initially (`+100` on **Load older**), masks sensitive headers (`Set-Cookie`, `WWW-Authenticate`) in summaries, and opens a split **`Request | Response`** lazy inspector on **Details +** with single-line `58dp` method badges and highlighted gold CA setup guidance inside expanded `CONNECT` rows.
 - **Split Include / Exclude Filter Modal & Full-Body Search:**
   - Floating OBSIDIAN dialog featuring **Include** (emerald) and **Exclude** (coral) tabs with live auto-apply slim toggle chips and latest-wins mutual exclusion across overlapping status codes (`1xx`–`5xx`) and MIME types (`JS`, `JSON`).
-  - Supports wildcard domain/URL include/exclude rules, MIME filters (`JS`, `JSON`, `GRAPHQL`), asset/noise toggles (`Images`, `Trackers` [38-domain list], `Fonts`, `CSS`, `JS`, `CONNECT tunnels` hidden by default, `Media`, `HTML`, `JSON`), custom extensions, case-insensitive keyword search across URLs/headers/bodies, and an offline `.har` audit viewer.
+  - **CA-Aware `CONNECT` Tunnel Filtering & Reset:** Automatically hides raw `CONNECT` tunnels when both the app CA certificate is installed and HTTPS inspection is active (`caInstalled && tlsInspection`), and reveals them when inspection is off so unencrypted tunnel traffic remains visible. Pressing **Reset** freshly checks `isAppCaInstalled()` to set `CONNECT tunnels` exclusion accordingly while clearing all other filters.
+  - Supports wildcard domain/URL include/exclude rules, MIME filters (`JS`, `JSON`, `GRAPHQL`), asset/noise toggles (`Images`, `Trackers` [38-domain list], `Fonts`, `CSS`, `JS`, `CONNECT tunnels`, `Media`, `HTML`, `JSON`), custom extensions, a champagne-gold search bar across URLs/headers/bodies, and an offline `.har` audit viewer.
 - **Zero-Permission SAF Session Save / Load:**
-  - Export or restore complete capture sessions as versioned `.json` files via Android's Storage Access Framework (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`) without requesting storage permissions.
+  - Export or restore complete capture sessions as versioned `.json` files via Android's Storage Access Framework (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`, filtered to `application/json` in `Download`) without requesting storage permissions.
 
 ---
 
-### 2.7 Isolated Testing Browser
+### 2.7 Modular HUB Workbench & GitHub `.t4x` Store
+- **Native 3-Section OBSIDIAN Hub (`Tools` · `Payloads` · `Wiki`):**
+  - Accessible from the sixth dock tab (`Hub`), featuring floating gold-accented segment pills, live full-width metadata search, 2-column **Gold-Smoke Obsidian** cards (`228dp` height, 5-line descriptions, native square SVG/raster icons, bottom-anchored author/version credits, and private module deletion), plus a direct footer link to contribute modules on GitHub.
+  - **Zero-Execution Import:** Importing a `.t4x` file (`t4x-module-v1` schema, max `1 MiB` UTF-8) validates JSON types, depth (`≤24`), regex syntax, and safe SVG/Base64 icons before atomically storing the module in app-private storage (`filesDir/t4x_hub/modules/<id>.t4x`). Nothing executes until explicitly launched.
+- **Three Bounded Tool Runner Engines:**
+  - **`html_app` (Sandboxed HTML/CSS/JS Mini-Apps + `window.T4x` Bridge):** Runs self-contained mini-apps in an isolated WebView (`default-src 'none'` CSP, blocked page network/navigation, verified platform TLS) with access to bounded native bridge APIs:
+    - `fetchCrtSubdomains(domain)` — queries `crt.name` with automatic `crt.sh` fallback, streaming up to `50,000` sorted, deduplicated subdomains (`64 MiB` input cap).
+    - `httpRequest(method, url, headersJson, body)` — direct `Proxy.NO_PROXY` HTTP(S) requests (`≤25` calls/session, `512 KiB` response cap) bypassing CORS.
+    - `listHistoryJs()` & `readHistoryJsBody(id)` — offline read-only inspection of captured JavaScript files from Proxy History (newest `250` items, automatic `gzip`/`deflate` decompression capped at `1 MiB` per file).
+    - `toRepeater(rawRequest)`, `copy(text)`, and `saveTextFile(filename, content)` (SAF export up to `16 MiB`).
+  - **`http_probe` (Sequential Endpoint Scanner):** Probes `1–500` same-origin `GET`/`HEAD` paths sequentially (`120ms` pacing, `6s`/`8s` timeouts, no redirects) with live status matches and one-tap **Send to Repeater**.
+  - **`regex_extract` (Multi-Source Pattern Extractor):** Runs up to `64` budgeted regex rules (`4M` char-access / `2s` limit) across **Website URL** (auto-crawling HTML + up to `25` external/inline scripts), **JS URL List**, or **From History** offline captures.
+- **Payloads, Wiki & ETag-Cached GitHub Store:**
+  - **Payloads:** Bundled **OWASP SQLi** starters and custom packs support per-item `Copy`, cursor-aware `To Repeater` insertion, `Copy all`, and direct `Load in Intruder` wordlist handoff without auto-sending.
+  - **Wiki:** Native Spannable Markdown reader with one-tap `Copy` on fenced code blocks, including the bundled `.t4x` authoring specification (`T4X_MODULE_GUIDE`).
+  - **GitHub Store:** Fetches `store/index.json` over direct verified HTTPS with `ETag` / `If-None-Match` caching (avoiding GitHub REST API rate limits), surfaces `Update` badges, and performs strict post-download reparsing and atomic installation.
+
+---
+
+### 2.8 Isolated Testing Browser
 - **Modern Obsidian Home & Smart Address Bar:**
-  - Launches offline (`about:blank`) over the native obsidian wallpaper with a `42×42` champagne-gold globe emblem, **T4X BROWSER** title, interactive tap-to-focus search capsule, and live `JS Engine Ready` indicator.
+  - Launches offline (`about:blank`) over the native obsidian wallpaper with a `42×42` champagne-gold globe emblem, **T4X BROWSER** title, streamlined tap-to-focus search bar (`Tap anywhere to search or enter URL......`), and live `JS Engine Ready` indicator.
   - Automatically distinguishes full `http://`/`https://` URLs, bare domains or `localhost`/IPv4 hosts (defaulting to HTTPS), and keyword queries (routed to Google Search).
-- **Mobile / Desktop Viewport & Clear Data:**
-  - Switch between standard Mobile mode and a framed **Desktop (`Linux x86_64`)** viewport in one tap during an active session.
-  - Enforces `LOAD_NO_CACHE` and provides a confirmed **Clear Data** action that wipes WebView cache, cookies, `WebStorage`, form autocomplete, and navigation history.
+- **Live Proxy Status, `Mobile view / Desktop view` & Clear Data:**
+  - Displays live left-aligned **`Proxy active`** (emerald) or **`Proxy stopped`** status directly below the address capsule, paired with a **`Mobile view / Desktop view`** (`Linux x86_64`) toggle and confirmed **Clear Data** action (`LOAD_NO_CACHE` policy, wiping WebView cache, cookies, `WebStorage`, form autocomplete, and navigation history).
 
 ---
 
-### 2.8 Isolated About & In-App OBSIDIAN Release Updater
+### 2.9 Isolated About & In-App OBSIDIAN Release Updater
 - **Sandboxed About View:**
   - Loads bundled `file:///android_asset/about.html` inside a transparent full-width WebView with `blockNetworkLoads = true`, `javaScriptEnabled = false`, and an exact asset allowlist (`about.html`, `pic.jpg`, `ic_t4xsuite.svg`), routing external links safely to the system browser.
 - **OBSIDIAN Release Checker & Direct APK Download:**
@@ -181,9 +207,14 @@ This wiki provides a complete reference covering every feature, workflow, system
 
 ### B. Capturing Traffic (In-App Browser vs. External Apps)
 - **In-App Browser (No VPN):** Keep **In-App Browser** selected in the **Proxy** tab, tap **Start proxy**, and browse in the **Browser** tab (or type a URL directly in **Browser** and confirm **Start & continue**).
-- **External Browsers & APKs (Per-App VPN):** Switch to **External Apps (VPN)** in the **Proxy** tab, tap **Select Apps** to pick **Brave**, **Chrome**, or any target APK, tap **Start VPN & proxy**, and approve Android's local VPN prompt.
+- **External Browsers & APKs (Per-App VPN):** Switch to **External Apps (VPN)** in the **Proxy** tab, tap **Select Apps** to pick **Brave** (recommended for Android 7+ user CA inspection) or any target APK, tap **Start VPN & proxy**, and approve Android's local VPN prompt.
 
-### C. Analyzing Traffic with the AI Security Assistant
+### C. Using the HUB, Store & Custom `.t4x` Modules
+1. Open the **Hub** tab (sixth dock icon) and browse **Tools**, **Payloads**, or **Wiki**.
+2. Tap **Store** in the top-right header to sync the GitHub catalog and install/update community modules, or tap **Import `.t4x`** to load a local `.t4x` file from `Download`.
+3. Author your own tools, payload lists, or Markdown playbooks using the **[T4xSuite `.t4x` Module Guide](https://github.com/tausifzaman/T4xSuite/blob/main/others/t4x.md)** and contribute via **[CONTRIBUTING.md](https://github.com/tausifzaman/T4xSuite/blob/main/CONTRIBUTING.md)**.
+
+### D. Analyzing Traffic with the AI Security Assistant
 1. Open the **History** or **Repeater** tab and tap the champagne-gold **AI sparkle** button.
 2. Tap the model selector in the modal header (or **Settings**) to add your **OpenAI**, **OpenAI-Compatible**, or **Anthropic** API key and select a model.
 3. Ask a question or tap one of the **2×2 quick-action cards**—`@history` or `@repeater` is automatically attached (and sanitized with **Mask Auth**).
@@ -196,9 +227,9 @@ This wiki provides a complete reference covering every feature, workflow, system
 ```text
 ProxyRuntime / T4xProxyService / T4xVpnService (Process Singleton Scope)
   ├─ LocalProxy (127.0.0.1:<ephemeral>, 64 clients, 32 workers)
-  │    ├─ HTTP/1.1 → strict parse → optional inline pause → upstream TCP
+  │    ├─ HTTP/1.1 → strict parse → ordered Match & Replace → optional inline pause → upstream TCP
   │    ├─ HTTPS (inspection off) → opaque CONNECT TCP tunnel
-  │    ├─ HTTPS (inspection on) → verified upstream TLS + host leaf CA → inline pause/History
+  │    ├─ HTTPS (inspection on) → verified upstream TLS + host leaf CA → Match & Replace → inline pause/History
   │    └─ Bodies → cacheDir/t4x_history_spool/bodies.bin (10,000-row / 48 MiB metadata ring)
   └─ External Apps Mode → Consented IPv4 TUN (10.215.173.1/30) → TunPacketEngine
        ├─ UDP/53 → In-process Fake-IP DNS (198.18.0.10–198.19.255.254, DoH canary NXDOMAIN)
@@ -211,9 +242,10 @@ ProxyRuntime / T4xProxyService / T4xVpnService (Process Singleton Scope)
 
 ProxyActivity (Main UI Thread — T4X OBSIDIAN Native Views)
   ├─ Browser Tab → AndroidX ProxyController → 127.0.0.1:<port>
-  ├─ Proxy Tab → Dual-Mode switcher, AppScopeStore picker, inline paused cards & CA lab
-  ├─ History Tab → Async worker filter/search + 30-card paging + Split Include/Exclude modal
+  ├─ Proxy Tab → Dual-Mode switcher, AppScopeStore picker, Match & Replace rules, inline paused cards & CA lab
+  ├─ History Tab → Async worker filter/search + 30-card paging + CA-aware Split Include/Exclude modal
   ├─ Repeater Tab → 8-tab editor, Rotate 50/50 split, Floating HTTP Pad & Decoder/Comparer/Intruder
+  ├─ Hub Tab (HubUiController) → Daemon worker → Tools (http_probe / regex_extract / isolated html_app + T4x bridge) / Payloads / Wiki / ETag Store
   ├─ AI Modal (AiWindowController) → Daemon worker → OpenAI / OpenAI-Compatible / Anthropic (Direct TLS)
   └─ About Tab → Sandboxed asset-only WebView + GitHub release API checker
 ```
@@ -225,7 +257,7 @@ ProxyActivity (Main UI Thread — T4X OBSIDIAN Native Views)
 ### Security & Privacy Architecture
 - **Minimal Permission Footprint:** Declares only `INTERNET`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE` (`specialUse`), `POST_NOTIFICATIONS`, and signature-protected `BIND_VPN_SERVICE`. Never requests storage permissions, `QUERY_ALL_PACKAGES`, Accessibility Services, Device Admin, Location, Camera, Contacts, or root.
 - **Cryptographic Key Isolation:** Both the local RSA-2048 CA private key (`t4xsuite-ca.enc`) and AI provider API keys (`t4x_ai/profiles.enc`) are encrypted at rest with `AES-GCM` using non-exportable Android Keystore keys (`t4xsuite.ca.storage.v1` and `t4xsuite.ai.storage.v1`).
-- **Strict Upstream TLS Verification:** Neither LocalProxy, Repeater, nor the AI client ever disables certificate chain or hostname verification. Certificate pinning and invalid upstream certificates fail closed.
+- **Strict Upstream TLS Verification & WebView Isolation:** Neither LocalProxy, Repeater, Hub runners, nor the AI client ever disables certificate chain or hostname verification. Hub `html_app` mini-apps run in a dedicated WebView with restrictive CSP, blocked network loads/navigation, no DOM/file access, and bounded `window.T4x` bridge quotas; Browser and About receive zero Hub bridge access.
 - **No Cloud Backup or Telemetry:** `android:allowBackup="false"` prevents sensitive keys/sessions from syncing to cloud backups, and the APK includes **0 analytics or crash-tracking SDKs**.
 
 ### Operational & Memory Limits
@@ -233,10 +265,12 @@ ProxyActivity (Main UI Thread — T4X OBSIDIAN Native Views)
 | Subsystem | Limit / Guardrail |
 | :--- | :--- |
 | **Loopback Proxy** | `127.0.0.1` only; `64` max active clients; `32` I/O workers; `64`-task bounded queue; `120s` interception decision timeout |
+| **Match & Replace** | Up to `64` rules (`t4x_match_replace`); `512` / `2,048` / `120` char match/replace/comment limits; `4M` char-access / `100ms` regex guard; `1 MiB` body cap |
 | **History & Body Spool** | `10,000` metadata exchanges / `48 MiB` metadata ring; raw bodies spooled in `cacheDir`; `30` initial cards (`+100` Load older) |
 | **SAF Session Export/Import** | Version-1 UTF-8 JSON (`Base64` byte fields); `96 MiB` max file size; `10,000` records max; atomic swap on valid import |
 | **Repeater & Floating Pad** | `8` independent tabs; `2 MiB` wire capture per response; `16 KiB` UI Hex dump; Floating Pad `240–1200dp` × `144–640dp` (`9–14sp` keys) |
 | **Offline Tools** | Decoder/Comparer `256 Ki` chars (`≤2,000` diff lines/side); Intruder Lite `≤500` requests, `1–16` markers, `150–300ms` delay |
+| **Hub & `.t4x` Bridge** | `.t4x` max `1 MiB` (`html_content` `≤512 KiB`, `icon_svg` `≤16 KiB`); `25` HTTP calls (`512 KiB` resp), `5` CRT lookups (`50,000` names), `250` History JS items (`1 MiB` decoded body cap), `16 MiB` SAF export |
 | **Per-App VPN & Fake-IP DNS** | IPv4-only MTU `1500`; `256` TCP + `256` UDP flows on 1 NIO `Selector`; `256 KiB` flow buffers / `2 MiB` scaled window; `4,096` Fake-IP domains |
 | **AI Context & Safety** | `@history` max `60` rows / `25` collapsed lines; `40`-message / `180,000`-char prompt budget; max `4` tool rounds; `Mask Auth` on by default |
 
@@ -245,8 +279,8 @@ ProxyActivity (Main UI Thread — T4X OBSIDIAN Native Views)
 ## 6. Known Limitations & Development Roadmap
 
 ### Known Limitations
-- **HTTP/1.1 Interception Scope:** Inline interception supports HTTP/1.1 messages; HTTP/2 multiplexing, raw WebSocket frame editing, and `Expect: 100-continue` upgrades fail closed.
-- **Certificate Pinning & System CA Policies:** Apps enforcing custom certificate pinning or Android 7+ Network Security Configurations that exclude user-installed CAs will reject MITM inspection unless tested in authorized debug builds.
+- **HTTP/1.1 Interception Scope:** Inline interception and Match & Replace support HTTP/1.1 messages; HTTP/2 multiplexing, raw WebSocket frame editing, and `Expect: 100-continue` upgrades fail closed.
+- **Certificate Pinning & System CA Policies:** Apps enforcing custom certificate pinning or Android 7+ Network Security Configurations that exclude user-installed CAs (such as stock Google Chrome) will reject MITM inspection unless tested with Brave Browser or authorized debug builds.
 - **VPN Transport Scope:** External VPN mode routes IPv4 TCP/UDP for explicitly selected apps only; fragmented IPv4 packets and non-TCP/UDP protocols are dropped rather than forwarded.
 
 ### Roadmap
@@ -254,8 +288,9 @@ ProxyActivity (Main UI Thread — T4X OBSIDIAN Native Views)
 - [x] **Disk-Spooled Zero-ANR History & Split Inspector (`v0.9.0`):** Offload bodies to `cacheDir` with split `Request | Response` inspection.
 - [x] **Native AI Security Assistant (`v1.0.0`):** Multi-provider BYOK AI modal (`@history`, `@repeater`, `@proxy`), Keystore encryption, Markdown tables, and safe Repeater drafting.
 - [x] **Split Include / Exclude History Filter (`v1.0.0`):** Live emerald/coral toggle tabs, tracker blocking, and MIME/status filtering.
+- [x] **Automated Match & Replace Rules (`v1.1.0`):** 7-type regex/literal header, parameter, first-line, and body rewrite rules for live proxy traffic.
+- [x] **Modular HUB Workbench & GitHub `.t4x` Store (`v1.1.0`):** Native Tools (`http_probe`, `regex_extract`, sandboxed `html_app` + `window.T4x` bridge), Payloads, Wiki, and ETag Store catalog.
 - [ ] **WebSocket & HTTP/2 Frame Inspection:** Extend proxy framing beyond HTTP/1.1 to inspect WebSocket messages and multiplexed streams.
-- [ ] **Automated Match & Replace Rules:** Regex-based header and body rewrite rules for live proxy traffic.
 - [ ] **Off-Thread RSA CA Key Generation:** Move initial 2048-bit keypair generation off the main UI thread for older devices.
 
 ---
